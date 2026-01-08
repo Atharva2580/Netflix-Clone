@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix India – Watch TV Shows Online, Watch Movies Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --light: #fff;
+            --gray: #b3b3b3;
+            --bg-gradient: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+        body {
+            background: var(--dark);
+            color: var(--light);
+        }
+        .main {
+            background: url('assets/images/bg.jpg') center/cover no-repeat;
+            min-height: 90vh;
+            position: relative;
+        }
+        .main::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--bg-gradient);
+            z-index: 1;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5vw 1rem 5vw;
+            position: relative;
+            z-index: 2;
+        }
+        nav img {
+            filter: drop-shadow(0 0 8px #0008);
+        }
+        nav button {
+            margin-left: 1rem;
+        }
+        .btn {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--gray);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-red, .btn-red-sm {
+            background: var(--primary);
+            border: none;
+            color: var(--light);
+        }
+        .btn-red:hover, .btn-red-sm:hover {
+            background: #b0060f;
+        }
+        .btn-red-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+        }
+        .hero {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-top: 8vw;
+            padding: 2rem 1rem;
+        }
+        .hero span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 8px #000a;
+        }
+        .hero span:nth-child(2),
+        .hero span:nth-child(3) {
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+        .hero-buttons {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .hero-buttons input[type="text"] {
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            border: none;
+            font-size: 1rem;
+            min-width: 250px;
+            outline: none;
+        }
+        .separation {
+            height: 8px;
+            background: #232323;
+            margin: 0;
+        }
+        section.first {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4vw 5vw;
+            gap: 3vw;
+            flex-wrap: wrap;
+            background: #000;
+        }
+        section.first > div {
+            flex: 1 1 320px;
+            min-width: 280px;
+        }
+        section.first span:first-child {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        section.first span:last-child {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+        .secImg {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .secImg img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px #000a;
+        }
+        .secImg video {
+            position: absolute;
+            top: 20%;
+            left: 13%;
+            width: 74%;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 16px #0008;
+        }
+        section.second .secImg video {
+            display: none;
+        }
+        section.faq {
+            background: #111;
+            padding: 4vw 5vw;
+            text-align: center;
+        }
+        section.faq h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+        .faqbox {
+            background: #232323;
+            margin: 1rem auto;
+            max-width: 700px;
+            border-radius: 6px;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .faqbox:hover {
+            background: #333;
+        }
+        .faqbox span {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        .faqbox svg {
+            flex-shrink: 0;
+        }
+        footer {
+            background: #000;
+            color: var(--gray);
+            padding: 3vw 5vw;
+        }
+        .questions {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2vw;
+        }
+        .footer-item {
+            flex: 1 1 180px;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .footer-item a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .footer-item a:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 900px) {
+            .main {
+                min-height: 60vh;
+            }
+            section.first {
+                flex-direction: column;
+                text-align: center;
+                padding: 8vw 3vw;
+            }
+            .secImg img {
+                max-width: 90vw;
+            }
+            .secImg video {
+                left: 10%;
+                width: 80%;
+            }
+        }
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 2vw;
+            }
+            .hero span {
+                font-size: 1.3rem;
+            }
+            .hero-buttons input[type="text"] {
+                min-width: 160px;
+                width: 100%;
+            }
+            section.faq h2 {
+                font-size: 1.3rem;
+            }
+            .faqbox {
+                padding: 1rem 1rem;
+            }
+            .footer {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <nav>
+            <span><img width="120" src="assets/images/logo.svg" alt="Netflix Logo"></span>
+            <div>
+                <button class="btn">English</button>
+                <button class="btn btn-red-sm">Sign In</button>
+            </div>
+        </nav>
+        <div class="hero">
+            <span>Enjoy big movies, hit series and more from ₹149.</span>
+            <span>Join today. Cancel anytime.</span>
+            <span>Ready to watch? Enter your email to create or restart your membership.</span>
+            <div class="hero-buttons">
+                <input type="text" placeholder="Email Address">
+                <button class="btn btn-red">Get Started &gt;</button>
+            </div>
+        </div>
+        <div class="separation"></div>
+    </div>
+
+    <section class="first">
+        <div>
+            <span>Enjoy on your TV</span>
+            <span>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</span>
+        </div>
+        <div class="secImg">
+            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="TV">
+            <video src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-in-0819.m4v"
+                autoplay loop muted playsinline></video>
+        </div>
+    </section>
+    <div class="separation"></div>
+
+    <section class="first second">
+        <div class="secImg">
+            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" alt="Mobile">
+        </div>
+        <div>
+            <span>Download your shows to watch offline</span>
+            <span>Save your favourites easily and always have something to watch.</span>
+        </div>
+    </section>
+    <div class="separation"></div>
+
+    <section class="first third">
+        <div>
+            <span>Watch everywhere</span>
+            <span>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</span>
+        </div>
+        <div class="secImg">
+            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="Devices">
+            <video src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-devices-in.m4v"
+                autoplay loop muted playsinline></video>
+        </div>
+    </section>
+    <div class="separation"></div>
+
+    <section class="first second">
+        <div class="secImg">
+            <img src="https://occ-0-2849-3646.1.nflxso.net/dnm/api/v6/19OhWN2dO19C9txTON9tvTFtefw/AAAABVr8nYuAg0xDpXDv0VI9HUoH7r2aGp4TKRCsKNQrMwxzTtr-NlwOHeS8bCI2oeZddmu3nMYr3j9MjYhHyjBASb1FaOGYZNYvPBCL.png?r=54d"
+                alt="Kids">
+        </div>
+        <div>
+            <span>Create profiles for kids</span>
+            <span>Send children on adventures with their favourite characters in a space made just for them—free with your membership.</span>
+        </div>
+    </section>
+    <div class="separation"></div>
+
+    <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faqbox">
+            <span>What is Netflix?</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4V20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 12H20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>How much does Netflix cost?</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4V20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 12H20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>What can I watch on Netflix?</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4V20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 12H20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>Where can I watch?</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4V20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 12H20" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+    </section>
+    <div class="separation"></div>
+
+    <footer>
+        <div class="questions">
+            Questions? Call 000-800-919-1694
+        </div>
+        <div class="footer">
+            <div class="footer-item">
+                <a href="#">Investor Relations</a>
+                <a href="#">Jobs</a>
+                <a href="#">Ways to Watch</a>
+                <a href="#">Terms of Use</a>
+            </div>
+            <div class="footer-item">
+                <a href="#">Help Centre</a>
+                <a href="#">Account</a>
+                <a href="#">Speed Test</a>
+                <a href="#">Legal Notices</a>
+            </div>
+            <div class="footer-item">
+                <a href="#">Media Centre</a>
+                <a href="#">Privacy</a>
+                <a href="#">Cookie Preferences</a>
+                <a href="#">Corporate</a>
+            </div>
+            <div class="footer-item">
+                <a href="#">Contact Us</a>
+                <a href="#">Speed Test</a>
+                <a href="#">Legal Notices</a>
+                <a href="#">Only on Netflix</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
